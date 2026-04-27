@@ -37,12 +37,7 @@ export const WithError: Story = {
   render: (args) => (
     <>
       <Label htmlFor="story-input-err">Password</Label>
-      <Input
-        id="story-input-err"
-        aria-invalid
-        aria-describedby="story-input-err-msg"
-        {...args}
-      />
+      <Input id="story-input-err" aria-invalid aria-describedby="story-input-err-msg" {...args} />
       <p id="story-input-err-msg" className="text-sm text-destructive" role="alert">
         Password must be at least 12 characters.
       </p>

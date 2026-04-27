@@ -50,11 +50,7 @@ export const Default: Story = {
 export const Empty: Story = {
   render: () => (
     <div className="max-w-3xl">
-      <DataTable<Row, unknown>
-        columns={columns}
-        data={[]}
-        aria-label="Empty data table example"
-      />
+      <DataTable<Row, unknown> columns={columns} data={[]} aria-label="Empty data table example" />
     </div>
   ),
 }

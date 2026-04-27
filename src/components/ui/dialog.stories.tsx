@@ -33,14 +33,12 @@ export const Default: Story = {
         <DialogHeader>
           <DialogTitle>Save changes</DialogTitle>
           <DialogDescription>
-            Your updates will be visible to everyone in this workspace. You can still edit
-            this record later.
+            Your updates will be visible to everyone in this workspace. You can still edit this
+            record later.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2 sm:gap-0">
-          <DialogClose className={cn(buttonVariants({ variant: "outline" }))}>
-            Cancel
-          </DialogClose>
+          <DialogClose className={cn(buttonVariants({ variant: "outline" }))}>Cancel</DialogClose>
           <Button type="button">Save</Button>
         </DialogFooter>
       </DialogContent>

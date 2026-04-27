@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState, useTransition } from "react"
 
-import { deleteUser, submitUpdateUser } from "@/app/users/actions";
-import type { User } from "@/lib/users";
+import { deleteUser, submitUpdateUser } from "@/app/users/actions"
+import type { User } from "@/lib/users"
 
-type Props = { user: User };
+type Props = { user: User }
 
 export function UserDetailPanel({ user }: Props) {
-  const router = useRouter();
-  const [editing, setEditing] = useState(false);
-  const [updateError, setUpdateError] = useState<string | null>(null);
-  const [updatePending, startUpdate] = useTransition();
+  const router = useRouter()
+  const [editing, setEditing] = useState(false)
+  const [updateError, setUpdateError] = useState<string | null>(null)
+  const [updatePending, startUpdate] = useTransition()
 
   return (
     <div className="space-y-6">
@@ -25,20 +25,16 @@ export function UserDetailPanel({ user }: Props) {
           >
             ← Back to users
           </Link>
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight">
-            {user.name}
-          </h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            User details and actions.
-          </p>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">{user.name}</h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">User details and actions.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {!editing ? (
             <button
               type="button"
               onClick={() => {
-                setUpdateError(null);
-                setEditing(true);
+                setUpdateError(null)
+                setEditing(true)
               }}
               className="inline-flex h-10 items-center rounded-lg border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-600 dark:hover:bg-zinc-800"
             >
@@ -49,7 +45,7 @@ export function UserDetailPanel({ user }: Props) {
             action={deleteUser}
             onSubmit={(e) => {
               if (!confirm(`Delete ${user.name}? This cannot be undone.`)) {
-                e.preventDefault();
+                e.preventDefault()
               }
             }}
           >
@@ -68,15 +64,11 @@ export function UserDetailPanel({ user }: Props) {
         <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
           <dl className="grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                Email
-              </dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Email</dt>
               <dd className="mt-1 text-sm font-medium">{user.email}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                Role
-              </dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Role</dt>
               <dd className="mt-1">
                 <span className="inline-flex rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                   {user.role}
@@ -97,14 +89,14 @@ export function UserDetailPanel({ user }: Props) {
         <form
           action={(formData) => {
             startUpdate(async () => {
-              setUpdateError(null);
-              const res = await submitUpdateUser(null, formData);
-              if (res?.error) setUpdateError(res.error);
+              setUpdateError(null)
+              const res = await submitUpdateUser(null, formData)
+              if (res?.error) setUpdateError(res.error)
               else {
-                setEditing(false);
-                router.refresh();
+                setEditing(false)
+                router.refresh()
               }
-            });
+            })
           }}
           className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40"
         >
@@ -177,5 +169,5 @@ export function UserDetailPanel({ user }: Props) {
         </form>
       )}
     </div>
-  );
+  )
 }

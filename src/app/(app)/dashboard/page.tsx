@@ -1,26 +1,26 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { Button } from "@/components/ui/button";
-import { listBillings } from "@/lib/billing";
-import { listUsers } from "@/lib/users";
+import { Button } from "@/components/ui/button"
+import { listBillings } from "@/lib/billing"
+import { listUsers } from "@/lib/users"
 
 function formatMoney(amount: number) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
     currency: "USD",
-  }).format(amount);
+  }).format(amount)
 }
 
 export default async function DashboardPage() {
-  const users = await listUsers();
-  const billings = await listBillings();
+  const users = await listUsers()
+  const billings = await listBillings()
   const byRole = users.reduce<Record<string, number>>((acc, u) => {
-    acc[u.role] = (acc[u.role] ?? 0) + 1;
-    return acc;
-  }, {});
+    acc[u.role] = (acc[u.role] ?? 0) + 1
+    return acc
+  }, {})
   const paidTotal = billings
     .filter((b) => b.status === "Paid")
-    .reduce((sum, b) => sum + b.amount, 0);
+    .reduce((sum, b) => sum + b.amount, 0)
 
   return (
     <div className="space-y-8">
@@ -38,9 +38,7 @@ export default async function DashboardPage() {
         </div>
         <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
           <p className="text-sm font-medium text-zinc-500">Billing records</p>
-          <p className="mt-2 text-3xl font-semibold tabular-nums">
-            {billings.length}
-          </p>
+          <p className="mt-2 text-3xl font-semibold tabular-nums">{billings.length}</p>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
           <p className="text-sm font-medium text-zinc-500">Paid total</p>
@@ -54,9 +52,7 @@ export default async function DashboardPage() {
             className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40 lg:col-span-1"
           >
             <p className="text-sm font-medium text-zinc-500">{role}s</p>
-            <p className="mt-2 text-3xl font-semibold tabular-nums">
-              {byRole[role] ?? 0}
-            </p>
+            <p className="mt-2 text-3xl font-semibold tabular-nums">{byRole[role] ?? 0}</p>
           </div>
         ))}
       </div>
@@ -114,5 +110,5 @@ export default async function DashboardPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

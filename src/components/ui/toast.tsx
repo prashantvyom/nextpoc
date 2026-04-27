@@ -38,10 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     setToasts((prev) => prev.filter((t) => t.id !== id))
   }, [])
 
-  const value = React.useMemo(
-    () => ({ toasts, toast, dismiss }),
-    [toasts, toast, dismiss]
-  )
+  const value = React.useMemo(() => ({ toasts, toast, dismiss }), [toasts, toast, dismiss])
 
   return (
     <ToastContext.Provider value={value}>

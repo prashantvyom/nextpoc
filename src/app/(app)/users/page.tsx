@@ -1,9 +1,9 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { listUsers } from "@/lib/users";
+import { listUsers } from "@/lib/users"
 
 export default async function UsersPage() {
-  const users = await listUsers();
+  const users = await listUsers()
 
   return (
     <div className="space-y-6">
@@ -47,9 +47,7 @@ export default async function UsersPage() {
               users.map((u) => (
                 <tr key={u.id} className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
                   <td className="px-4 py-3 font-medium">{u.name}</td>
-                  <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
-                    {u.email}
-                  </td>
+                  <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{u.email}</td>
                   <td className="px-4 py-3">
                     <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                       {u.role}
@@ -70,5 +68,5 @@ export default async function UsersPage() {
         </table>
       </div>
     </div>
-  );
+  )
 }

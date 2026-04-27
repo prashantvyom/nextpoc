@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState, useTransition } from "react"
 
-import { deleteBilling, submitUpdateBilling } from "@/app/billing/actions";
-import type { BillingRecord } from "@/lib/billing";
+import { deleteBilling, submitUpdateBilling } from "@/app/billing/actions"
+import type { BillingRecord } from "@/lib/billing"
 
-type Props = { record: BillingRecord };
+type Props = { record: BillingRecord }
 
 function formatMoney(amount: number) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
     currency: "USD",
-  }).format(amount);
+  }).format(amount)
 }
 
 export function BillingDetailPanel({ record }: Props) {
-  const router = useRouter();
-  const [editing, setEditing] = useState(false);
-  const [updateError, setUpdateError] = useState<string | null>(null);
-  const [updatePending, startUpdate] = useTransition();
+  const router = useRouter()
+  const [editing, setEditing] = useState(false)
+  const [updateError, setUpdateError] = useState<string | null>(null)
+  const [updatePending, startUpdate] = useTransition()
 
   return (
     <div className="space-y-6">
@@ -32,9 +32,7 @@ export function BillingDetailPanel({ record }: Props) {
           >
             ← Back to billing
           </Link>
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight">
-            {record.customerName}
-          </h1>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">{record.customerName}</h1>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Billing details and actions.
           </p>
@@ -44,8 +42,8 @@ export function BillingDetailPanel({ record }: Props) {
             <button
               type="button"
               onClick={() => {
-                setUpdateError(null);
-                setEditing(true);
+                setUpdateError(null)
+                setEditing(true)
               }}
               className="inline-flex h-10 items-center rounded-lg border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-600 dark:hover:bg-zinc-800"
             >
@@ -55,12 +53,8 @@ export function BillingDetailPanel({ record }: Props) {
           <form
             action={deleteBilling}
             onSubmit={(e) => {
-              if (
-                !confirm(
-                  `Delete billing for ${record.customerName}? This cannot be undone.`
-                )
-              ) {
-                e.preventDefault();
+              if (!confirm(`Delete billing for ${record.customerName}? This cannot be undone.`)) {
+                e.preventDefault()
               }
             }}
           >
@@ -100,9 +94,7 @@ export function BillingDetailPanel({ record }: Props) {
               <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
                 Description
               </dt>
-              <dd className="mt-1 text-sm font-medium">
-                {record.description || "—"}
-              </dd>
+              <dd className="mt-1 text-sm font-medium">{record.description || "—"}</dd>
             </div>
             <div className="sm:col-span-2">
               <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
@@ -118,14 +110,14 @@ export function BillingDetailPanel({ record }: Props) {
         <form
           action={(formData) => {
             startUpdate(async () => {
-              setUpdateError(null);
-              const res = await submitUpdateBilling(null, formData);
-              if (res?.error) setUpdateError(res.error);
+              setUpdateError(null)
+              const res = await submitUpdateBilling(null, formData)
+              if (res?.error) setUpdateError(res.error)
               else {
-                setEditing(false);
-                router.refresh();
+                setEditing(false)
+                router.refresh()
               }
-            });
+            })
           }}
           className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40"
         >
@@ -212,5 +204,5 @@ export function BillingDetailPanel({ record }: Props) {
         </form>
       )}
     </div>
-  );
+  )
 }

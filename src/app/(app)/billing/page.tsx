@@ -1,16 +1,16 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { listBillings } from "@/lib/billing";
+import { listBillings } from "@/lib/billing"
 
 function formatMoney(amount: number) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
     currency: "USD",
-  }).format(amount);
+  }).format(amount)
 }
 
 export default async function BillingPage() {
-  const rows = await listBillings();
+  const rows = await listBillings()
 
   return (
     <div className="space-y-6">
@@ -53,17 +53,12 @@ export default async function BillingPage() {
               </tr>
             ) : (
               rows.map((r) => (
-                <tr
-                  key={r.id}
-                  className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40"
-                >
+                <tr key={r.id} className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
                   <td className="px-4 py-3 font-medium">{r.customerName}</td>
                   <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
                     {r.description || "—"}
                   </td>
-                  <td className="px-4 py-3 tabular-nums">
-                    {formatMoney(r.amount)}
-                  </td>
+                  <td className="px-4 py-3 tabular-nums">{formatMoney(r.amount)}</td>
                   <td className="px-4 py-3">
                     <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                       {r.status}
@@ -84,5 +79,5 @@ export default async function BillingPage() {
         </table>
       </div>
     </div>
-  );
+  )
 }

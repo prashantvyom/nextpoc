@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+build
+storybook-static
+coverage
+package-lock.json
+*.min.js
+.next-env.d.ts

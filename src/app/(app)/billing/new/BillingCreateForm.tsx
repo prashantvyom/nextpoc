@@ -1,18 +1,15 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useActionState } from "react";
+import Link from "next/link"
+import { useActionState } from "react"
 
-import {
-  submitCreateBilling,
-  type BillingActionError,
-} from "@/app/billing/actions";
+import { submitCreateBilling, type BillingActionError } from "@/app/billing/actions"
 
 export function BillingCreateForm() {
-  const [state, action, pending] = useActionState<
-    BillingActionError | null,
-    FormData
-  >(submitCreateBilling, null);
+  const [state, action, pending] = useActionState<BillingActionError | null, FormData>(
+    submitCreateBilling,
+    null
+  )
 
   return (
     <form
@@ -97,5 +94,5 @@ export function BillingCreateForm() {
         </button>
       </div>
     </form>
-  );
+  )
 }

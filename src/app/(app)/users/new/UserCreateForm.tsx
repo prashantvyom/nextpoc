@@ -1,18 +1,15 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useActionState } from "react";
+import Link from "next/link"
+import { useActionState } from "react"
 
-import {
-  submitCreateUser,
-  type ActionError,
-} from "@/app/users/actions";
+import { submitCreateUser, type ActionError } from "@/app/users/actions"
 
 export function UserCreateForm() {
-  const [state, action, pending] = useActionState<
-    ActionError | null,
-    FormData
-  >(submitCreateUser, null);
+  const [state, action, pending] = useActionState<ActionError | null, FormData>(
+    submitCreateUser,
+    null
+  )
 
   return (
     <form
@@ -83,5 +80,5 @@ export function UserCreateForm() {
         </button>
       </div>
     </form>
-  );
+  )
 }

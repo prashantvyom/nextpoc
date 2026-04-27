@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/nextjs-vite"
+import React from "react"
 
 import "../src/app/globals.css"
 

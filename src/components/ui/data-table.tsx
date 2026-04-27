@@ -1,12 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  type ColumnDef,
-} from "@tanstack/react-table"
+import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table"
 
 import { cn } from "@/lib/utils"
 
@@ -65,10 +60,7 @@ export function DataTable<TData, TValue>({
         <tbody>
           {table.getRowModel().rows.length === 0 ? (
             <tr>
-              <td
-                colSpan={columns.length}
-                className="h-16 px-4 text-center text-muted-foreground"
-              >
+              <td colSpan={columns.length} className="h-16 px-4 text-center text-muted-foreground">
                 No rows to display.
               </td>
             </tr>
