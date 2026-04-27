@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
 import { listBillings } from "@/lib/billing";
 import { listUsers } from "@/lib/users";
 
@@ -25,7 +26,7 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-muted-foreground">
           Overview of users and billing in the system.
         </p>
       </div>
@@ -64,12 +65,9 @@ export default async function DashboardPage() {
         <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-lg font-medium">Recent users</h2>
-            <Link
-              href="/users"
-              className="text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
-            >
-              View all
-            </Link>
+            <Button variant="link" className="h-auto p-0" asChild>
+              <Link href="/users">View all</Link>
+            </Button>
           </div>
           <ul className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800">
             {users.slice(0, 5).map((u) => (
@@ -82,12 +80,9 @@ export default async function DashboardPage() {
                   <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                     {u.role}
                   </span>
-                  <Link
-                    href={`/users/${u.id}`}
-                    className="text-sm font-medium text-zinc-900 hover:underline dark:text-zinc-100"
-                  >
-                    Open
-                  </Link>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/users/${u.id}`}>Open</Link>
+                  </Button>
                 </div>
               </li>
             ))}
@@ -97,12 +92,9 @@ export default async function DashboardPage() {
         <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-lg font-medium">Recent billing</h2>
-            <Link
-              href="/billing"
-              className="text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
-            >
-              View all
-            </Link>
+            <Button variant="link" className="h-auto p-0" asChild>
+              <Link href="/billing">View all</Link>
+            </Button>
           </div>
           <ul className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800">
             {billings.slice(0, 5).map((b) => (
@@ -113,12 +105,9 @@ export default async function DashboardPage() {
                     {formatMoney(b.amount)} · {b.status}
                   </p>
                 </div>
-                <Link
-                  href={`/billing/${b.id}`}
-                  className="text-sm font-medium text-zinc-900 hover:underline dark:text-zinc-100"
-                >
-                  Open
-                </Link>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href={`/billing/${b.id}`}>Open</Link>
+                </Button>
               </li>
             ))}
           </ul>
